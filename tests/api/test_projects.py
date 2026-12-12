@@ -1,7 +1,7 @@
 """API-тесты для работы с проектами."""
-import pytest
-
 from typing import Dict
+
+import pytest
 
 from api.client import YouGileClient
 
