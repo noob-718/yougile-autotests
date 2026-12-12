@@ -11,12 +11,14 @@ NON_EXISTENT_ID: str = "00000000-0000-0000-0000-000000000000"
 def test_create_project(client: YouGileClient) -> None:
     """Создание проекта возвращает 201 и id."""
     response = client.create_project({"title": "Автотест создание"})
-    project_id: str = response.json()["id"]
+    project_id = response.json().get("id")
 
-    assert response.status_code == 201
-    assert project_id
-
-    client.delete_project(project_id)
+    try:
+        assert response.status_code == 201
+        assert project_id
+    finally:
+        if project_id:
+            client.delete_project(project_id)
 
 
 def test_get_project_by_id(client: YouGileClient, project_id: str) -> None:

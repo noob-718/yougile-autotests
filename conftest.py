@@ -7,9 +7,11 @@ from api.client import YouGileClient
 
 
 @pytest.fixture(scope="session")
-def token() -> str:
-    """Получает новый API-ключ один раз на весь запуск тестов."""
-    return YouGileClient().create_api_key()
+def token() -> Generator[str, None, None]:
+    """Создаёт один API-ключ на запуск тестов и удаляет его в конце."""
+    key = YouGileClient().create_api_key()
+    yield key
+    YouGileClient().delete_api_key(key)
 
 
 @pytest.fixture

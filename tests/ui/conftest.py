@@ -35,12 +35,6 @@ def logged_in_driver(driver: WebDriver) -> WebDriver:
 
 
 @pytest.fixture(scope="session")
-def api_client() -> Generator[YouGileClient, None, None]:
-    """API-клиент для подготовки и очистки данных UI-тестов.
-
-    Ключ создаётся один раз на сессию и удаляется в конце.
-    """
-    key = YouGileClient().create_api_key()
-    client = YouGileClient(token=key)
-    yield client
-    client.delete_api_key(key)
+def api_client(token: str) -> YouGileClient:
+    """API-клиент для подготовки и очистки данных UI-тестов."""
+    return YouGileClient(token=token)
