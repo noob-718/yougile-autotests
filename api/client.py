@@ -34,6 +34,13 @@ class YouGileClient:
         response.raise_for_status()
         return str(response.json()["key"])
 
+    def delete_api_key(self, key: str) -> None:
+        """Удаляет API-ключ, чтобы не упереться в лимит в 30 ключей."""
+        requests.delete(
+            f"{self.base_url}/auth/keys/{key}",
+            timeout=settings.TIMEOUT,
+        )
+
     def get_companies(self, login: str, password: str) -> requests.Response:
         """Возвращает список компаний пользователя."""
         return requests.post(
@@ -71,12 +78,20 @@ class YouGileClient:
             headers=self._headers(),
             timeout=settings.TIMEOUT,
         )
-    
+
     def delete_project(self, project_id: str) -> requests.Response:
         """Удаляет проект (в YouGile через признак deleted)."""
         return requests.put(
             f"{self.base_url}/projects/{project_id}",
             json={"deleted": True},
+            headers=self._headers(),
+            timeout=settings.TIMEOUT,
+        )
+
+    def list_projects(self) -> requests.Response:
+        """Возвращает список проектов компании."""
+        return requests.get(
+            f"{self.base_url}/projects",
             headers=self._headers(),
             timeout=settings.TIMEOUT,
         )
