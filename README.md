@@ -20,6 +20,11 @@
 - **UI (5 тестов):** вход, выход, создание проекта, переименование проекта,
   создание задачи.
 
+## Документация проекта
+
+Тест-план, тест-кейсы, чек-лист, API-кейсы, баг-репорты и итоговый отчёт:
+https://awesome-skypro.yonote.ru/share/4c17bb6e-23b3-44bf-92a1-336043f55fd2
+
 ## Структура проекта
 
 ```
@@ -61,9 +66,9 @@ YOUGILE_COMPANY_ID=id_компании
 ## Запуск
 
 ```powershell
-pytest tests/api -v          # только API
-pytest tests/ui -v           # только UI (открывается Chrome)
-pytest tests -v              # все тесты
+pytest -m api -v             # только API-тесты
+pytest -m ui -v              # только UI-тесты (открывается Chrome)
+pytest -v                    # все тесты
 ```
 
 ## Отчёт Allure
@@ -85,11 +90,8 @@ npx allure open
 Отчёт откроется в браузере (адрес вида `http://localhost:50650`).
 Папки `allure-results` и `allure-report` в репозиторий не попадают.
 
-## Проверка стиля
-
-```powershell
+pip install flake8
 flake8 api config pages tests conftest.py
-```
 
 ## Особенности
 
