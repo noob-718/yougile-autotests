@@ -1,9 +1,12 @@
 """UI-тесты авторизации."""
 from selenium.webdriver.remote.webdriver import WebDriver
 
+import pytest
 from config import settings
 from pages.login_page import LoginPage
 from pages.main_page import MainPage
+
+pytestmark = pytest.mark.ui
 
 
 def test_login_with_valid_credentials(driver: WebDriver) -> None:

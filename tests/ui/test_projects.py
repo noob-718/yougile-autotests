@@ -8,6 +8,8 @@ from selenium.webdriver.remote.webdriver import WebDriver
 from api.client import YouGileClient
 from pages.projects_page import ProjectsPage
 
+pytestmark = pytest.mark.ui
+
 
 def _find_project_id(client: YouGileClient, title: str) -> str:
     """Ищет id проекта по названию через API."""
