@@ -68,7 +68,7 @@ YOUGILE_COMPANY_ID=id_компании
 ```powershell
 pytest -m api -v             # только API-тесты
 pytest -m ui -v              # только UI-тесты (открывается Chrome)
-pytest -v                    # все тесты
+pytest -v                    # все тесты (API и UI)
 ```
 
 ## Отчёт Allure
@@ -90,8 +90,10 @@ npx allure open
 Отчёт откроется в браузере (адрес вида `http://localhost:50650`).
 Папки `allure-results` и `allure-report` в репозиторий не попадают.
 
+```powershell
 pip install flake8
 flake8 api config pages tests conftest.py
+```
 
 ## Особенности
 
