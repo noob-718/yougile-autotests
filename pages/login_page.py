@@ -1,5 +1,6 @@
 """Page Object страницы входа YouGile."""
 from selenium.webdriver.common.by import By
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -24,9 +25,18 @@ class LoginPage:
         self.wait: WebDriverWait = WebDriverWait(driver, 60)
 
     def open(self) -> None:
-        """Открывает страницу входа."""
+        """Открывает страницу входа (при сбое один раз перезагружает)."""
         self.driver.get(self.URL)
-        self.wait.until(EC.visibility_of_element_located(self.EMAIL_INPUT))
+        try:
+            WebDriverWait(self.driver, 20).until(
+                EC.visibility_of_element_located(self.EMAIL_INPUT)
+            )
+        except TimeoutException:
+            self.driver.save_screenshot("debug_login.png")
+            self.driver.refresh()
+            self.wait.until(
+                EC.visibility_of_element_located(self.EMAIL_INPUT)
+            )
 
     def login(self, email: str, password: str) -> None:
         """Вводит данные и нажимает «Войти»."""

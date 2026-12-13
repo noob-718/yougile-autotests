@@ -226,3 +226,4 @@ allure-results/
 allure-report/
 
 .mypy_cache/
+debug*.png
