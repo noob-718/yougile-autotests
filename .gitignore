@@ -227,3 +227,4 @@ allure-report/
 
 .mypy_cache/
 debug*.png
+.vscode/settings.json
