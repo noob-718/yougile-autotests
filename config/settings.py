@@ -12,4 +12,4 @@ LOGIN: str = os.getenv("YOUGILE_LOGIN", "")
 PASSWORD: str = os.getenv("YOUGILE_PASSWORD", "")
 COMPANY_ID: str = os.getenv("YOUGILE_COMPANY_ID", "")
 
-TIMEOUT: int = 30
+TIMEOUT: int = 15

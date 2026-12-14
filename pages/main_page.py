@@ -13,7 +13,7 @@ class MainPage:
 
     def __init__(self, driver: WebDriver) -> None:
         self.driver: WebDriver = driver
-        self.wait: WebDriverWait = WebDriverWait(driver, 60)
+        self.wait: WebDriverWait = WebDriverWait(driver, 20)
 
     def logout(self) -> None:
         """Открывает профиль и нажимает «Выход из аккаунта»."""

@@ -9,31 +9,8 @@ from selenium.webdriver.remote.webdriver import WebDriver
 from api.client import YouGileClient
 from pages.projects_page import ProjectsPage
 
-pytestmark = pytest.mark.ui
 
-
-def _find_project_id(client: YouGileClient, title: str) -> str:
-    """Ищет id проекта по названию через API."""
-    response = client.list_projects()
-    for project in response.json()["content"]:
-        if project["title"] == title:
-            return str(project["id"])
-    return ""
-
-
-@pytest.fixture
-def cleanup(
-    api_client: YouGileClient,
-) -> Generator[List[str], None, None]:
-    """Удаляет после теста проекты, названия которых добавили в список."""
-    titles: List[str] = []
-    yield titles
-    for title in titles:
-        project_id = _find_project_id(api_client, title)
-        if project_id:
-            api_client.delete_project(project_id)
-
-
+@pytest.mark.ui
 @allure.story("Проекты")
 @allure.title("Созданный проект появляется в левом меню")
 def test_create_project(
@@ -50,7 +27,7 @@ def test_create_project(
     with allure.step("Проверить, что проект виден в левом меню"):
         assert page.is_project_in_menu(title)
 
-
+@pytest.mark.ui
 @allure.story("Проекты")
 @allure.title("После переименования проект виден с новым названием")
 def test_rename_project(
@@ -72,7 +49,7 @@ def test_rename_project(
     with allure.step("Проверить новое название в левом меню"):
         assert page.is_project_in_menu(new_title)
 
-
+@pytest.mark.ui
 @allure.story("Задачи")
 @allure.title("Созданная задача видна на доске проекта")
 def test_create_task(

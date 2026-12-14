@@ -7,9 +7,7 @@ from config import settings
 from pages.login_page import LoginPage
 from pages.main_page import MainPage
 
-pytestmark = pytest.mark.ui
-
-
+@pytest.mark.ui
 @allure.story("Авторизация")
 @allure.title("Вход по email и паролю открывает рабочее пространство")
 def test_login_with_valid_credentials(driver: WebDriver) -> None:
@@ -25,7 +23,7 @@ def test_login_with_valid_credentials(driver: WebDriver) -> None:
     with allure.step("Проверить, что вход выполнен"):
         assert page.is_logged_in()
 
-
+@pytest.mark.ui
 @allure.story("Авторизация")
 @allure.title("Выход из аккаунта возвращает на страницу входа")
 def test_logout(logged_in_driver: WebDriver) -> None:

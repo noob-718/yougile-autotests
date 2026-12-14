@@ -1,5 +1,5 @@
 """Фикстуры для UI-тестов."""
-from typing import Generator
+from typing import Generator, List
 
 import pytest
 from selenium import webdriver
@@ -38,3 +38,24 @@ def logged_in_driver(driver: WebDriver) -> WebDriver:
 def api_client(token: str) -> YouGileClient:
     """API-клиент для подготовки и очистки данных UI-тестов."""
     return YouGileClient(token=token)
+
+def _find_project_id(client: YouGileClient, title: str) -> str:
+    """Ищет id проекта по названию через API."""
+    response = client.list_projects()
+    for project in response.json()["content"]:
+        if project["title"] == title:
+            return str(project["id"])
+    return ""
+
+
+@pytest.fixture
+def cleanup(
+    api_client: YouGileClient,
+) -> Generator[List[str], None, None]:
+    """Удаляет после теста проекты, названия которых добавили в список."""
+    titles: List[str] = []
+    yield titles
+    for title in titles:
+        project_id = _find_project_id(api_client, title)
+        if project_id:
+            api_client.delete_project(project_id)

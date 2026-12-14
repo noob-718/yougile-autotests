@@ -6,11 +6,9 @@ import pytest
 
 from api.client import YouGileClient
 
-pytestmark = pytest.mark.api
-
 NON_EXISTENT_ID: str = "00000000-0000-0000-0000-000000000000"
 
-
+@pytest.mark.api
 @allure.story("Управление проектами")
 @allure.title("Создание проекта возвращает 201 и id")
 def test_create_project(client: YouGileClient) -> None:
@@ -28,38 +26,40 @@ def test_create_project(client: YouGileClient) -> None:
             with allure.step("Удалить созданный проект"):
                 client.delete_project(project_id)
 
-
+@pytest.mark.api
 @allure.story("Управление проектами")
 @allure.title("Получение проекта по ID возвращает 200 и название")
 def test_get_project_by_id(client: YouGileClient, project_id: str) -> None:
     """Получение проекта по ID возвращает 200 и название."""
+    proid, title = project_id
     with allure.step("Запросить проект по ID"):
-        response = client.get_project(project_id)
+        response = client.get_project(proid)
 
     with allure.step("Проверить код ответа 200 и название проекта"):
         assert response.status_code == 200
-        assert response.json()["title"] == "Автотест проект"
+        assert response.json()["title"] == title
 
-
+@pytest.mark.api
 @allure.story("Управление проектами")
 @allure.title("Изменение названия проекта возвращает 200")
 def test_update_project_title(
     client: YouGileClient, project_id: str
 ) -> None:
     """Изменение названия проекта возвращает 200 и новое название."""
+    proid, title = project_id
     with allure.step("Изменить название проекта"):
         update_response = client.update_project(
-            project_id, {"title": "Автотест изменён"}
+            proid, {"title": "Автотест изменён"}
         )
 
     with allure.step("Запросить проект после изменения"):
-        get_response = client.get_project(project_id)
+        get_response = client.get_project(proid)
 
     with allure.step("Проверить код ответа 200 и новое название"):
         assert update_response.status_code == 200
         assert get_response.json()["title"] == "Автотест изменён"
 
-
+@pytest.mark.api
 @allure.story("Авторизация")
 @allure.title("Создание проекта без токена возвращает 401")
 def test_create_project_without_token() -> None:
@@ -72,7 +72,7 @@ def test_create_project_without_token() -> None:
     with allure.step("Проверить код ответа 401"):
         assert response.status_code == 401
 
-
+@pytest.mark.api
 @allure.story("Валидация данных")
 @allure.title("Создание проекта с пустым названием возвращает 400")
 @pytest.mark.parametrize(

@@ -50,7 +50,7 @@ class ProjectsPage:
 
     def __init__(self, driver: WebDriver) -> None:
         self.driver: WebDriver = driver
-        self.wait: WebDriverWait = WebDriverWait(driver, 60)
+        self.wait: WebDriverWait = WebDriverWait(driver, 20)
 
     @staticmethod
     def project_item(title: str) -> tuple:

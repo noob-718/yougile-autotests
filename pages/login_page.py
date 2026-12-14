@@ -22,7 +22,7 @@ class LoginPage:
 
     def __init__(self, driver: WebDriver) -> None:
         self.driver: WebDriver = driver
-        self.wait: WebDriverWait = WebDriverWait(driver, 60)
+        self.wait: WebDriverWait = WebDriverWait(driver, 20)
 
     def open(self) -> None:
         """Открывает страницу входа (при сбое один раз перезагружает)."""
